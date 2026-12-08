@@ -29,7 +29,28 @@ export type Collection = {
 export type Media = { lifestyle: Record<string, Img>; video: Record<string, { mp4: string; webm: string; poster: string; mp4Small?: string }> };
 
 type Data = { products: Product[]; collections: Collection[]; media: Media };
-const d = data as unknown as Data;
+
+// Media URLs in the catalogue are root-relative ("/media/..."). When the site is served from a
+// sub-path (GitHub Pages: /gigitest) they need that prefix; next/image does not add basePath.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const at = (src: string) => (BASE && src.startsWith("/") ? BASE + src : src);
+const img = (i: Img): Img => ({ ...i, src: at(i.src) });
+const raw = data as unknown as Data;
+const d: Data = BASE
+  ? {
+      products: raw.products.map((p) => ({ ...p, images: p.images.map(img) })),
+      collections: raw.collections.map((c) => ({ ...c, image: c.image && img(c.image) })),
+      media: {
+        lifestyle: Object.fromEntries(Object.entries(raw.media.lifestyle).map(([k, v]) => [k, img(v)])),
+        video: Object.fromEntries(
+          Object.entries(raw.media.video).map(([k, v]) => [
+            k,
+            { mp4: at(v.mp4), webm: at(v.webm), poster: at(v.poster), ...(v.mp4Small && { mp4Small: at(v.mp4Small) }) },
+          ])
+        ),
+      },
+    }
+  : raw;
 
 const byHandle = new Map(d.products.map((p) => [p.handle, p]));
 const collByHandle = new Map(d.collections.map((c) => [c.handle, c]));
