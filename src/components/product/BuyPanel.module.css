@@ -1,0 +1,105 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  overflow: hidden;
+  height: 2.2rem;
+}
+.price {
+  display: inline-block;
+  font-size: var(--step-1);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.compare {
+  color: var(--taupe);
+  font-size: var(--step--1);
+}
+.options {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.options legend {
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  margin-bottom: 0.8rem;
+}
+.optionList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.option {
+  position: relative;
+  border: 1px solid rgba(139, 126, 112, 0.45);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-size: var(--step--1);
+  cursor: pointer;
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out), border-color 0.4s;
+}
+.option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.option:has(input:focus-visible) {
+  outline: 1.5px solid var(--bronze);
+  outline-offset: 3px;
+}
+.option[data-selected="true"] {
+  background: var(--charcoal);
+  color: var(--ivory);
+  border-color: var(--charcoal);
+}
+.option[data-disabled="true"] {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.buyRow {
+  display: flex;
+  gap: 0.8rem;
+  align-items: stretch;
+}
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(139, 126, 112, 0.45);
+  border-radius: 999px;
+}
+.qty button {
+  width: 2.8rem;
+  height: 100%;
+  font-size: 1.1rem;
+}
+.qty button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.qty output {
+  min-width: 1.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.add {
+  flex: 1;
+}
+.soldOut {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--taupe);
+  border: 1px solid rgba(139, 126, 112, 0.35);
+  border-radius: 999px;
+}
+.store {
+  align-self: flex-start;
+  color: var(--ink-muted);
+}

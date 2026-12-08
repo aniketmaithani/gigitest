@@ -1,0 +1,112 @@
+.head {
+  position: relative;
+  height: 78vh;
+  min-height: 30rem;
+  color: var(--ivory);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+.headMedia {
+  position: absolute;
+  inset: 0;
+}
+.headMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(31, 27, 23, 0.88), rgba(31, 27, 23, 0.1) 62%),
+    linear-gradient(180deg, rgba(36, 33, 29, 0.35), rgba(36, 33, 29, 0) 25%);
+}
+.headVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: slow-zoom 14s var(--ease-out) both;
+}
+@keyframes slow-zoom {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+.piece {
+  position: absolute;
+  right: calc(var(--gutter) + 6vw);
+  top: 50%;
+  width: min(30vw, 58vh);
+  transform: translateY(-44%);
+  overflow: hidden;
+  animation: piece-in 1.6s var(--ease-out) both;
+}
+@keyframes piece-in {
+  from { clip-path: inset(100% 0 0 0); transform: translateY(-40%) scale(1.06); }
+  to { clip-path: inset(0 0 0 0); transform: translateY(-44%); }
+}
+.headCopy {
+  position: relative;
+  width: 100%;
+  padding: 0 var(--gutter) clamp(2.5rem, 7vh, 4.5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+}
+.title {
+  font-size: var(--step-5);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  max-width: 12ch;
+}
+.count {
+  font-size: var(--step--1);
+  color: var(--champagne);
+  white-space: nowrap;
+}
+.desc {
+  max-width: 60ch;
+  margin: 4rem var(--gutter) 0;
+  color: var(--ink-muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(3rem, 7vh, 5rem) var(--gutter);
+  padding: clamp(4rem, 10vh, 7rem) var(--gutter) clamp(6rem, 14vh, 10rem);
+  align-items: start;
+  grid-auto-flow: dense;
+}
+.wide {
+  grid-column: span 2;
+}
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 699px) {
+  .head[data-plain="true"] {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 7rem;
+  }
+  .piece {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 70%;
+    margin: 0 auto 2rem;
+    transform: none;
+    animation: none;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .wide {
+    grid-column: auto;
+  }
+  .headCopy {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
