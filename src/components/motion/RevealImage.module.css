@@ -1,0 +1,9 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--ivory-deep);
+}
+.inner {
+  position: absolute;
+  will-change: transform;
+}
