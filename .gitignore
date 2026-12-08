@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local bookkeeping for scripts/build_web_data.py (which master each web file came from)
+/public/media/.sources.json
