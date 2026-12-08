@@ -1,0 +1,110 @@
+.story {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  padding: clamp(6rem, 16vh, 12rem) var(--gutter);
+  background: var(--ivory);
+}
+.storyImg {
+  grid-column: 2 / span 4;
+}
+.storyText {
+  grid-column: 7 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+.storyTitle {
+  font-family: var(--sans);
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+}
+.storyLead {
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+}
+.storyBody {
+  color: var(--ink-muted);
+  max-width: 46ch;
+  line-height: 1.75;
+}
+
+.closing {
+  position: relative;
+  min-height: 110vh;
+  color: var(--ivory);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+.bg {
+  position: absolute;
+  inset: 0;
+}
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(31, 27, 23, 0.96) 0%, rgba(31, 27, 23, 0.82) 50%, rgba(31, 27, 23, 0.45) 100%);
+}
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.content {
+  position: relative;
+  width: 100%;
+  padding: 0 var(--gutter) clamp(3rem, 9vh, 6rem);
+}
+.title {
+  font-size: var(--step-4);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  max-width: 16ch;
+  margin-bottom: clamp(3rem, 9vh, 6rem);
+}
+.paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem var(--gutter);
+  border-top: 1px solid rgba(212, 195, 166, 0.3);
+  padding-top: 2.2rem;
+}
+.path {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+.path h3 {
+  font-size: var(--step-2);
+  font-weight: 600;
+}
+.path p {
+  color: var(--sandstone);
+  max-width: 34ch;
+  min-height: 3.2em;
+}
+
+@media (max-width: 899px) {
+  .story {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 3rem;
+  }
+  .storyImg {
+    grid-column: 1 / span 5;
+  }
+  .storyText {
+    grid-column: 1 / -1;
+  }
+  .paths {
+    grid-template-columns: 1fr;
+  }
+}

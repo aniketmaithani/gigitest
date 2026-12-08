@@ -1,0 +1,178 @@
+.scene {
+  position: relative;
+  height: 320vh;
+  background: var(--charcoal);
+  color: var(--on-dark);
+}
+.sticky {
+  --gap: clamp(0.5rem, 0.9vw, 1rem);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vh, 3rem);
+  padding: clamp(5.5rem, 12vh, 7rem) var(--gutter) clamp(1.5rem, 4vh, 2.5rem);
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem var(--gutter);
+  flex-wrap: wrap;
+}
+.head :global(.eyebrow) {
+  color: var(--sandstone);
+  margin-bottom: 1rem;
+}
+.title {
+  font-size: var(--step-3);
+  line-height: 1;
+}
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 30rem;
+  color: var(--sandstone);
+}
+.status {
+  position: relative;
+  min-width: 15rem;
+  height: 2rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  color: var(--on-dark);
+}
+.state {
+  position: absolute;
+  inset: 0;
+}
+.state + .state {
+  opacity: 0;
+}
+
+/* five shelves, three pieces each, sized from the height that is left */
+.board {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap) calc(var(--gap) * 2);
+  width: min(100%, calc((100svh - 25rem) / 3 * 5 + 8 * var(--gap)));
+}
+.shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+.shelfHead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-height: 3.6rem;
+  justify-content: flex-end;
+}
+.shelfName {
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 0.9rem + 0.8vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.1;
+  transition: color 0.4s var(--ease-out);
+}
+.shelfHead:hover .shelfName {
+  color: var(--sandstone);
+}
+.shelfCount {
+  font-size: 0.875rem;
+  color: var(--on-dark-muted);
+}
+.pieces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--gap);
+}
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  will-change: transform;
+}
+.tile a {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sand);
+  box-shadow: 0 24px 40px -28px rgba(0, 0, 0, 0.7);
+}
+.tile img {
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+.tile a:hover img,
+.tile a:focus-visible img {
+  transform: scale(1.07);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .scene:not([data-ready]) .tile {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    height: auto;
+  }
+  .sticky {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+  .state:first-child {
+    opacity: 0;
+  }
+  .state + .state {
+    opacity: 1;
+  }
+}
+
+/* phones: each collection becomes a row — name on the left, three pieces beside it */
+@media (max-width: 899px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .aside > p:first-child {
+    display: none;
+  }
+  .board {
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 0.6rem;
+  }
+  .shelf {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .shelfHead {
+    min-height: 0;
+  }
+  .shelfName {
+    font-size: 1.15rem;
+  }
+  .shelfCount {
+    font-size: 0.8125rem;
+  }
+  .pieces {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: calc((100svh - 21rem) / 5 * 3);
+  }
+}
